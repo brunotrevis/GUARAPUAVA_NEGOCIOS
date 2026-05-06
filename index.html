@@ -349,29 +349,32 @@
       </div>
     </div>
 
-    <!-- Big windmill video -->
+    <!-- Big windmill: SVG fallback by default, video on top if available -->
     <div class="md:col-span-5 flex justify-center md:justify-end" data-aos="zoom-in" data-aos-delay="200">
       <div class="relative w-[300px] sm:w-[400px] md:w-[460px] lg:w-[520px] aspect-square">
         <!-- Halo -->
         <div class="absolute inset-0 rounded-full" style="background:radial-gradient(circle, rgba(220,228,62,0.20), transparent 65%); filter: blur(24px);"></div>
+
+        <!-- SVG cata-vento (sempre visível como base) -->
+        <svg id="windmill-svg" viewBox="0 0 200 200" class="absolute inset-0 w-full h-full p-6 sm:p-10">
+          <g class="windmill-spin" style="transform-origin: 100px 100px;">
+            <path d="M100 100 L100 18 A82 82 0 0 1 182 100 Z" fill="#E94E2B"/>
+            <path d="M100 100 L182 100 A82 82 0 0 1 100 182 Z" fill="#DCE43E"/>
+            <path d="M100 100 L100 182 A82 82 0 0 1 18 100 Z" fill="#2154B5"/>
+            <path d="M100 100 L18 100 A82 82 0 0 1 100 18 Z" fill="#FFFFFF"/>
+          </g>
+          <circle cx="100" cy="100" r="14" fill="#0E1F4A" stroke="#DCE43E" stroke-width="3"/>
+        </svg>
+
+        <!-- Vídeo da marca: sobrepõe o SVG quando carrega -->
         <video
-          class="hero-video relative w-full h-full object-contain"
+          id="hero-video"
+          class="hero-video absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-500"
           autoplay muted loop playsinline preload="auto"
           aria-hidden="true"
           poster=""
         >
-          <!-- WebM com canal alpha (transparência real) -->
           <source src="assets/mais-negocios.webm" type="video/webm">
-          <!-- Fallback SVG caso o vídeo não carregue / navegador antigo -->
-          <svg viewBox="0 0 200 200" class="relative w-full h-full">
-            <g class="windmill-spin" style="transform-origin: 100px 100px;">
-              <path d="M100 100 L100 18 A82 82 0 0 1 182 100 Z" fill="#E94E2B"/>
-              <path d="M100 100 L182 100 A82 82 0 0 1 100 182 Z" fill="#DCE43E"/>
-              <path d="M100 100 L100 182 A82 82 0 0 1 18 100 Z" fill="#2154B5"/>
-              <path d="M100 100 L18 100 A82 82 0 0 1 100 18 Z" fill="#FFFFFF"/>
-            </g>
-            <circle cx="100" cy="100" r="14" fill="#0E1F4A" stroke="#DCE43E" stroke-width="3"/>
-          </svg>
         </video>
       </div>
     </div>
@@ -1175,6 +1178,34 @@
       if (window.lucide) lucide.createIcons();
     });
   });
+
+  // Hero video: graceful fallback to SVG if video can't decode/load
+  (function(){
+    const v   = document.getElementById('hero-video');
+    const svg = document.getElementById('windmill-svg');
+    if (!v || !svg) return;
+
+    let revealed = false;
+    function reveal(){
+      if (revealed) return;
+      revealed = true;
+      v.classList.remove('opacity-0');
+      svg.style.opacity = '0';
+    }
+    function fail(){
+      v.style.display = 'none';
+    }
+    // when video has enough data to play, fade it in over the SVG
+    v.addEventListener('playing', reveal);
+    v.addEventListener('canplay', reveal);
+    // sources error → keep SVG
+    v.addEventListener('error', fail);
+    v.querySelectorAll('source').forEach(s=>{
+      s.addEventListener('error', fail);
+    });
+    // safety timeout: if 4s passou sem playable, mantém SVG
+    setTimeout(()=>{ if (!revealed) fail(); }, 4000);
+  })();
 
   // Animated counters (simple)
   const counters = document.querySelectorAll('.num-stat');
