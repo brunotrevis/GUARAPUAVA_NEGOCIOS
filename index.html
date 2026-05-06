@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Guarapuava Mais Negócios — A cidade faz negócio com você e a economia gira</title>
+<title>Guarapuava Mais Negócios — A cidade faz negócios com você e a economia gira</title>
 <meta name="description" content="Programa de credenciamento da Prefeitura de Guarapuava que abre as portas para empresas locais prestarem serviços e fornecerem produtos ao município. Saiba como participar." />
 <meta name="theme-color" content="#0E1F4A" />
 
@@ -67,6 +67,11 @@
     overflow-x:hidden;
   }
   .font-display{font-family:'Sora', system-ui, sans-serif;}
+
+  /* === Hero video: real alpha (WebM VP9 yuva420p) === */
+  .hero-video{
+    background: transparent;
+  }
 
   /* === Hero animated gradient === */
   .hero-gradient{
@@ -317,7 +322,7 @@
       </span>
       <h1 class="hero-headline font-display font-extrabold leading-[1.05] text-5xl sm:text-6xl lg:text-7xl tracking-tight">
         A cidade faz<br>
-        <span class="text-coral">negócio</span> com você<br>
+        <span class="text-coral">negócios</span> com você<br>
         <span class="bg-gradient-to-r from-lime to-white bg-clip-text text-transparent">e a economia gira.</span>
       </h1>
       <p class="mt-6 text-base sm:text-lg text-white/80 max-w-xl leading-relaxed">
@@ -344,20 +349,30 @@
       </div>
     </div>
 
-    <!-- Big windmill graphic -->
+    <!-- Big windmill video -->
     <div class="md:col-span-5 flex justify-center md:justify-end" data-aos="zoom-in" data-aos-delay="200">
-      <div class="relative w-[280px] sm:w-[360px] md:w-[420px] aspect-square">
+      <div class="relative w-[300px] sm:w-[400px] md:w-[460px] lg:w-[520px] aspect-square">
         <!-- Halo -->
-        <div class="absolute inset-0 rounded-full" style="background:radial-gradient(circle, rgba(220,228,62,0.18), transparent 65%); filter: blur(20px);"></div>
-        <svg viewBox="0 0 200 200" class="relative w-full h-full">
-          <g class="windmill-spin" style="transform-origin: 100px 100px;">
-            <path d="M100 100 L100 18 A82 82 0 0 1 182 100 Z" fill="#E94E2B"/>
-            <path d="M100 100 L182 100 A82 82 0 0 1 100 182 Z" fill="#DCE43E"/>
-            <path d="M100 100 L100 182 A82 82 0 0 1 18 100 Z" fill="#2154B5"/>
-            <path d="M100 100 L18 100 A82 82 0 0 1 100 18 Z" fill="#FFFFFF"/>
-          </g>
-          <circle cx="100" cy="100" r="14" fill="#0E1F4A" stroke="#DCE43E" stroke-width="3"/>
-        </svg>
+        <div class="absolute inset-0 rounded-full" style="background:radial-gradient(circle, rgba(220,228,62,0.20), transparent 65%); filter: blur(24px);"></div>
+        <video
+          class="hero-video relative w-full h-full object-contain"
+          autoplay muted loop playsinline preload="auto"
+          aria-hidden="true"
+          poster=""
+        >
+          <!-- WebM com canal alpha (transparência real) -->
+          <source src="assets/mais-negocios.webm" type="video/webm">
+          <!-- Fallback SVG caso o vídeo não carregue / navegador antigo -->
+          <svg viewBox="0 0 200 200" class="relative w-full h-full">
+            <g class="windmill-spin" style="transform-origin: 100px 100px;">
+              <path d="M100 100 L100 18 A82 82 0 0 1 182 100 Z" fill="#E94E2B"/>
+              <path d="M100 100 L182 100 A82 82 0 0 1 100 182 Z" fill="#DCE43E"/>
+              <path d="M100 100 L100 182 A82 82 0 0 1 18 100 Z" fill="#2154B5"/>
+              <path d="M100 100 L18 100 A82 82 0 0 1 100 18 Z" fill="#FFFFFF"/>
+            </g>
+            <circle cx="100" cy="100" r="14" fill="#0E1F4A" stroke="#DCE43E" stroke-width="3"/>
+          </svg>
+        </video>
       </div>
     </div>
   </div>
@@ -1081,7 +1096,7 @@
           </div>
         </div>
         <p class="mt-5 text-sm text-white/65 leading-relaxed max-w-md">
-          Programa de credenciamento da Prefeitura de Guarapuava. A cidade faz negócio com você e a economia gira aqui mesmo.
+          Programa de credenciamento da Prefeitura de Guarapuava. A cidade faz negócios com você e a economia gira aqui mesmo.
         </p>
       </div>
 
